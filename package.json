@@ -22,7 +22,8 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run lint && npm run typecheck && npm test",
     "setup": "node scripts/setup-env.mjs",
-    "connect-google": "node --env-file=.env.local scripts/connect-google.mjs"
+    "connect-google": "node --env-file=.env.local scripts/connect-google.mjs",
+    "helper": "node --env-file=.env.local scripts/make-helper.mjs"
   },
   "dependencies": {
     "@date-fns/tz": "^1.5.0",

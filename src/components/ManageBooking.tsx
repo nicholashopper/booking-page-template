@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { cancelMeeting } from "@/lib/api";
 import type { PublicBooking, PublicPage } from "@/lib/bookings";
 import { BookingDone, MeetingFacts } from "./BookingDone";
 import { BookingFlow } from "./BookingFlow";
@@ -17,17 +18,10 @@ export function ManageBooking({ page, booking: initial, token }: { page: PublicP
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch(`/api/manage/${token}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "cancel" }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
-      setBooking(data.booking);
+      setBooking(await cancelMeeting(token));
       setView("summary");
     } catch (err) {
-      setError((err as Error).message || "Couldn't cancel. Try again.");
+      setError((err as Error).message);
     } finally {
       setBusy(false);
     }
@@ -36,7 +30,7 @@ export function ManageBooking({ page, booking: initial, token }: { page: PublicP
   if (view === "reschedule") {
     return <BookingFlow page={page} reschedule={{ token, booking, onBack: () => setView("summary"), onDone: (b) => { setBooking(b); setView("moved"); } }} />;
   }
-  if (view === "moved") return <BookingDone page={page} booking={booking} token={token} heading="Moved. See you then" />;
+  if (view === "moved") return <BookingDone page={page} booking={booking} token={token} heading="Moved. See you then" onManage={() => setView("summary")} />;
 
   return (
     <Card narrow>

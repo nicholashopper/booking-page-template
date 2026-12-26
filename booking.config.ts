@@ -8,10 +8,12 @@ export const config = {
   /** Shown on the page and in invites. */
   name: "Sam Rivera",
   tagline: "Music lessons",
+  /** The big words at the top, such as "Book time with Sam". Leave empty to use the meeting's title. */
+  headline: "",
 
   /**
-   * The look. One of: lake, clay, bloom, slab, neon, wool, ridge, chrome.
-   * See them all in docs/art.md, or add your own in src/themes/themes.ts.
+   * The look: lake, clay, bloom, slab, neon, wool, ridge, chrome, or one you add.
+   * See them all, and how to add one, in docs/art.md.
    */
   theme: "clay" as ThemeId,
 

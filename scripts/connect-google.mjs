@@ -6,8 +6,8 @@ import { createServer } from "node:http";
 import { OAuth2Client } from "google-auth-library";
 
 const { GOOGLE_CLIENT_ID: clientId, GOOGLE_CLIENT_SECRET: clientSecret, HOST_EMAIL: login_hint } = process.env;
-if (!clientId || !clientSecret) {
-  console.error("Fill in GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in .env.local first. See docs/calendars.md");
+if (!clientId || !clientSecret || !login_hint) {
+  console.error("Fill in HOST_EMAIL, GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in .env.local first. See docs/calendars.md");
   process.exit(1);
 }
 
@@ -23,8 +23,13 @@ const url = client.generateAuthUrl({
   scope: ["https://www.googleapis.com/auth/calendar.events", "https://www.googleapis.com/auth/calendar.freebusy"],
 });
 
-createServer(async (req, res) => {
+const server = createServer(async (req, res) => {
   const q = new URL(req.url, redirectUri).searchParams;
+  if (q.get("state") === state && q.get("error")) {
+    res.end("Nothing was connected. You can close this tab.");
+    console.error(q.get("error") === "access_denied" ? "Access wasn't allowed, so nothing changed. Run this again when you're ready." : `Google said: ${q.get("error")}`);
+    process.exit(1);
+  }
   if (q.get("state") !== state || !q.get("code")) return res.writeHead(400).end("Nothing to do here. Use the link in your terminal.");
   try {
     const { tokens } = await client.getToken(q.get("code"));
@@ -39,4 +44,9 @@ createServer(async (req, res) => {
     console.error("Failed:", err.message);
     process.exit(1);
   }
-}).listen(PORT, "127.0.0.1", () => console.log(`Open this link and choose the account whose calendar takes the bookings:\n\n${url}\n`));
+});
+server.on("error", (err) => {
+  console.error(err.code === "EADDRINUSE" ? "Another sign-in is still waiting. Close it (Ctrl+C in its window) and run this again." : err.message);
+  process.exit(1);
+});
+server.listen(PORT, "127.0.0.1", () => console.log(`Open this link and choose the account whose calendar takes the bookings:\n\n${url}\n`));

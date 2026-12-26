@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Runs on Google's servers, not here. google-helper/helper.test.ts covers it.
+    "google-helper/**/*.{js,gs}",
   ]),
 ]);
 

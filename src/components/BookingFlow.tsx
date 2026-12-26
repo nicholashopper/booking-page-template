@@ -3,6 +3,7 @@
 import { TZDate } from "@date-fns/tz";
 import { ArrowLeft } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { getTimes, moveMeeting, Refused } from "@/lib/api";
 import type { PublicBooking, PublicPage } from "@/lib/bookings";
 import { dayKey, formatRange, zoneLabel } from "@/lib/format";
 import { BookingDone, wayNames } from "./BookingDone";
@@ -66,15 +67,13 @@ export function BookingFlow({ page, reschedule }: Props) {
     const from = new TZDate(month.year, month.month, 1, 0, 0, tz).toISOString();
     const to = new TZDate(month.year, month.month + 1, 1, 0, 0, tz).toISOString();
     try {
-      const res = await fetch(`/api/slots?${new URLSearchParams({ from, to })}`);
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
+      const data = await getTimes(from, to);
       setMonths((s) => ({ ...s, [key]: { status: "ok", slots: data.slots, blocked: data.blocked } }));
       // Near the end of a month there may be nothing left, so open on the next one. Once only.
       if (offset === 0 && monthsOpen > 0 && !data.slots.length && !skippedAhead.current) setOffset(1);
       skippedAhead.current = true;
     } catch (err) {
-      setMonths((s) => ({ ...s, [key]: { status: "error", message: (err as Error).message || "Couldn't load times." } }));
+      setMonths((s) => ({ ...s, [key]: { status: "error", message: (err as Error).message } }));
     }
   }, [key, month, tz, offset, monthsOpen]);
 
@@ -107,6 +106,7 @@ export function BookingFlow({ page, reschedule }: Props) {
 
   if (done) return <BookingDone page={page} booking={done.booking} token={done.token} />;
 
+  const current = reschedule && formatRange(reschedule.booking.start, reschedule.booking.end, reschedule.booking.guestTimezone);
   const when = chosen ? formatRange(chosen, chosen + page.durationMinutes * 60_000, tz) : null;
   const about = (
     <Pane className="border-b border-ink/15 @2xl:col-span-2 @4xl:col-span-1 @4xl:border-r @4xl:border-b-0">
@@ -117,7 +117,8 @@ export function BookingFlow({ page, reschedule }: Props) {
       )}
       <p className="font-semibold">{page.name}</p>
       <p className="text-soft">{page.tagline}</p>
-      <h1 className="font-headline mt-4 text-[calc(36px*var(--f-size))]">{reschedule ? "Pick a new time" : page.title}</h1>
+      <h1 className="font-headline mt-4 text-[calc(36px*var(--f-size))]">{reschedule ? "Pick a new time" : page.headline || page.title}</h1>
+      {page.headline && !reschedule && <p className="mt-2 text-lg font-semibold">{page.title}</p>}
       <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 @4xl:flex-col">
         <li className="flex items-center gap-3"><Icon name="clock" size={56} />{page.durationMinutes} minutes</li>
         {!when && !reschedule && page.ways.map((w) => <li key={w} className="flex items-center gap-3"><Icon name={wayNames[w][1]} size={56} />{wayNames[w][0]}</li>)}
@@ -125,7 +126,7 @@ export function BookingFlow({ page, reschedule }: Props) {
         {when && <li className="flex items-center gap-3"><Icon name="globe" size={56} />{when.zone}</li>}
       </ul>
       {!when && <p className="mt-5 max-w-[36ch]">{page.description}</p>}
-      {reschedule && <p className="mt-5 text-soft">Now: {reschedule.booking.when.time}, {reschedule.booking.when.date}.</p>}
+      {current && <p className="mt-5 text-soft">Now: {current.time}, {current.date}.</p>}
     </Pane>
   );
 
@@ -226,17 +227,10 @@ function ConfirmMove({ token, start, onDone, onTaken }: { token: string; start: 
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch(`/api/manage/${token}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "reschedule", start }),
-      });
-      const data = await res.json();
-      if (res.status === 409) return onTaken(data.error);
-      if (!res.ok) throw new Error(data.error);
-      onDone(data.booking);
+      onDone(await moveMeeting(token, start));
     } catch (err) {
-      setError((err as Error).message || "Couldn't move the meeting.");
+      if (err instanceof Refused && err.taken) return onTaken(err.message);
+      setError((err as Error).message);
     } finally {
       setBusy(false);
     }

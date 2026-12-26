@@ -88,9 +88,13 @@ function mustBeBooking(e: GEvent): Booking {
   return b;
 }
 
+const STRETCH = 60 * 86_400_000;
+
 export const google: CalendarClient = {
   async busy(from, to) {
     const ids = [...new Set([hostEmail(), ...env.alsoBusy()])];
+    // Google refuses to answer for much more than 90 days at once.
+    if (to - from > STRETCH) return (await Promise.all([google.busy(from, from + STRETCH), google.busy(from + STRETCH, to)])).flat();
     const data = await call<{ calendars: Record<string, { busy?: { start: string; end: string }[]; errors?: unknown[] }> }>("/freeBusy", {
       method: "POST",
       body: JSON.stringify({ timeMin: iso(from), timeMax: iso(to), items: ids.map((id) => ({ id })) }),

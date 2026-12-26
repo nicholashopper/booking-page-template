@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { config } from "@/booking.config";
 import { LookProvider } from "@/components/Look";
+import { BASE_PATH } from "@/lib/site";
 import { fontsUrl, type Theme, themes, themeStyle } from "@/themes/themes";
 import "./globals.css";
 
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: { default: `Book ${config.meeting.title} with ${config.name}`, template: `%s | ${config.name}` },
   description: config.meeting.description,
-  icons: theme.art.favicon ?? "/icon.svg",
+  icons: theme.art.favicon ?? `${BASE_PATH}/icon.svg`,
 };
 export const viewport: Viewport = { themeColor: theme.colors.page };
 

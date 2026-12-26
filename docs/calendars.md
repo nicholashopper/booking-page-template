@@ -6,6 +6,8 @@ Whatever the service, the finished file must: throw when any calendar can't be r
 
 ## Google (Gmail or Google Workspace)
 
+Hosting on Cloudflare Pages, GitHub Pages, Firebase or Surge? Skip this and follow [simple hosts](simple-hosting.md). It needs none of these steps.
+
 1. At [console.cloud.google.com](https://console.cloud.google.com), create a project and enable the **Google Calendar API**.
 2. Set up the sign-in screen (Google Auth Platform → Audience). Pick one:
    - **Personal mode**, if you see it: only you use the app. No review, and the sign-in doesn't expire after a week. It can't be changed later.
@@ -21,13 +23,15 @@ Google doesn't email you about events on your own calendar. Turn on "New events"
 
 ## Outlook and Microsoft 365
 
+- Microsoft's [own steps](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app) ask for an Azure account first. It's free but may want a card, so say so before starting.
 - Register an app at [entra.microsoft.com](https://entra.microsoft.com). Outlook.com accounts need "personal Microsoft accounts" allowed. At work, an administrator may have to approve it.
 - Delegated permissions: `Calendars.ReadWrite`, `offline_access`.
+- Microsoft allows four requests at once per mailbox. Queue the rest.
 - Busy time: `GET /me/calendar/calendarView`, ignoring events shown as free and cancelled ones. Don't use `getSchedule`: it doesn't support personal accounts.
 - Hold: `POST /me/events` with no attendees. Confirm: `PATCH` in the attendee, which sends the invite. Tag events with an `extension` or `singleValueExtendedProperties` so `appEvents` can find them.
 - Microsoft picks the event id, so `hold` must return the id for the manage link. Change the contract to allow that.
 - Video: `isOnlineMeeting` with `teamsForBusiness` is for work accounts. Personal accounts should use `VIDEO_LINK`.
-- **Sign-ins renew themselves.** Microsoft returns a new refresh token with each use, and old ones run out (typically 90 days). Save the newest one somewhere that survives a restart, such as the host's key-value store, or plan to reconnect. For a work account, an administrator can instead allow application permissions limited to one mailbox, which avoids this.
+- **Sign-ins renew themselves.** Microsoft returns a new refresh token with each use, and old ones run out (typically 90 days). Save the newest one somewhere that survives a restart: Netlify Blobs on Netlify, a Docker volume on your own server. Vercel has nowhere built in, so plan to reconnect there. For a work account, an administrator can instead allow application permissions limited to one mailbox, which avoids this.
 
 ## iCloud
 

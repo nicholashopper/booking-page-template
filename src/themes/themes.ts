@@ -1,9 +1,11 @@
+import { BASE_PATH } from "@/lib/site";
+
 /**
  * The eight looks. Each one is colours, two fonts, a page layout, a way to pick a day, and a set of art
  * made in Midjourney: one wide scene, nine icons in a strip, and two small pictures.
  *
- * To make your own, copy a block, change the values and add your art (docs/art.md). `npm test` checks that
- * the text stays readable and that every picture exists.
+ * To make your own, follow "Add it to the page" in docs/art.md. `npm test` checks that the text stays
+ * readable and that every picture exists.
  */
 export interface Art {
   /** One wide or tall picture. */
@@ -40,13 +42,13 @@ export interface Theme {
   colors: Record<"page" | "onPage" | "card" | "ink" | "soft" | "main" | "onMain" | "wash" | "accent" | "onAccent" | "danger", string>;
 }
 
-/** The files in public/art that start with this name. */
-const art = (id: string): Required<Art> => ({
-  scene: `/art/${id}-scene.webp`,
-  icons: `/art/${id}-icons.webp`,
-  pick: `/art/${id}-pick.webp`,
-  booked: `/art/${id}-booked.webp`,
-  favicon: `/art/${id}-favicon.png`,
+/** The five files in public/art that start with this name. For drawings, use art("name", "svg"). */
+const art = (id: string, type: "webp" | "svg" = "webp"): Required<Art> => ({
+  scene: `${BASE_PATH}/art/${id}-scene.${type}`,
+  icons: `${BASE_PATH}/art/${id}-icons.${type}`,
+  pick: `${BASE_PATH}/art/${id}-pick.${type}`,
+  booked: `${BASE_PATH}/art/${id}-booked.${type}`,
+  favicon: `${BASE_PATH}/art/${id}-favicon.${type === "svg" ? "svg" : "png"}`,
 });
 
 export const themes = {

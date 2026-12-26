@@ -4,7 +4,8 @@ import { config } from "@/booking.config";
 import { bookingHorizon, type Interval, isOfferedSlot, slotSchedule } from "./availability";
 import { type Booking, calendar, type InviteText, type Way } from "./calendar";
 import { env } from "./env";
-import { dayKey, formatRange } from "./format";
+import { dayKey } from "./format";
+import { HELPER_URL } from "./site";
 import { manageToken, readManageToken } from "./tokens";
 
 const MINUTE = 60_000;
@@ -22,7 +23,7 @@ export class BookingError extends Error {
 }
 const taken = () => new BookingError("Someone just took that time. Pick another.", 409, "slot_taken");
 
-export const manageUrl = (id: string) => `${env.siteUrl()}/manage/${manageToken(id)}`;
+export const manageUrl = (id: string) => `${env.siteUrl()}/manage#${manageToken(id)}`;
 
 /** Ways to meet that are fully set up. */
 export function availableWays(): Way[] {
@@ -235,22 +236,24 @@ export function publicBooking(b: Booking, cancelled = false) {
     videoUrl: cancelled || b.way !== "video" ? undefined : (b.videoUrl ?? env.videoLink()),
     cancelled,
     past: b.start <= Date.now(),
-    when: formatRange(b.start, b.end, b.guestTimezone),
   };
 }
 export type PublicBooking = ReturnType<typeof publicBooking>;
 
 export function publicPage() {
-  const { name, tagline, timezone, meeting } = config;
+  const { name, tagline, headline, timezone, meeting } = config;
   return {
     name,
     tagline,
+    headline,
     timezone,
     ways: availableWays(),
     title: meeting.title,
     description: meeting.description,
     durationMinutes: meeting.durationMinutes,
     windowDays: meeting.windowDays,
+    /** Trying things out: say so, or it looks as if invites really went out. */
+    pretend: !HELPER_URL && env.provider() === "mock",
   };
 }
 export type PublicPage = ReturnType<typeof publicPage>;

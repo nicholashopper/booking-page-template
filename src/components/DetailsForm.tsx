@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { book, Refused } from "@/lib/api";
 import type { PublicBooking, PublicPage } from "@/lib/bookings";
 import type { Way } from "@/lib/calendar/types";
 import { wayNames } from "./BookingDone";
@@ -47,18 +48,12 @@ export function DetailsForm({ page, start, timezone, onBooked, onTaken }: Props)
 
     setSending(true);
     try {
-      const res = await fetch("/api/bookings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ start, way, name, email, notes, timezone, website, turnstileToken: human ?? undefined }),
-      });
-      const data = await res.json();
-      if (res.status === 409) return onTaken(data.error);
-      if (!res.ok) throw new Error(data.error);
-      onBooked(data.booking, data.token);
+      const { booking, token } = await book({ start, way, name, email, notes, timezone, website, turnstileToken: human ?? undefined });
+      onBooked(booking, token);
     } catch (err) {
+      if (err instanceof Refused && err.taken) return onTaken(err.message);
       setResetKey((k) => k + 1);
-      setErrors({ form: (err as Error).message || "Couldn't book that. Try again." });
+      setErrors({ form: (err as Error).message });
     } finally {
       setSending(false);
     }

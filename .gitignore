@@ -13,5 +13,7 @@ next-env.d.ts
 # Secrets never go to GitHub.
 .env*
 !.env.example
+# The filled-in Google helper can hold your phone number.
+/google-helper/ready/
 # Raw downloads from image tools; finished art goes in public/art.
 /art-inbox/

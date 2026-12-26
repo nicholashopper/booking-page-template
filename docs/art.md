@@ -48,6 +48,16 @@ Save them in `art-inbox` and tell Claude: "Use these for my booking page."
 
 Same three prompts without the `--` parts. Say the shape in words ("wide", "square"). Make the scene first, then attach it to the other two and add "same style, colours and texture".
 
+## Claude, as SVG
+
+Ask for the same set: a wide scene, nine icons in one strip (`viewBox="0 0 1512 168"`), two small pictures and a browser tab icon. Four or five colours and one line thickness keep them matching.
+
+## Add it to the page
+
+1. Name the five files after your look, such as `tin-scene.webp`, and put them in `public/art`. The table at the top lists them.
+2. In `src/themes/themes.ts`, copy the block of the look whose layout is closest, rename it `tin`, and change its fonts and colours. Set `art: art("tin")`, or `art("tin", "svg")` for drawings.
+3. Set `theme: "tin"` in `booking.config.ts` and run `npm run check`.
+
 ## Notes for Claude
 
 - Cut each icon out on its own. Trim it, centre it in a 168 px square, then join the nine into one strip.

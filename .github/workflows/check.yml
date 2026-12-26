@@ -21,3 +21,8 @@ jobs:
       - run: npm ci
       - run: npm run build # also writes the route types the type check reads
       - run: npm run check
+      - name: Build as plain files, for simple hosts
+        run: npm run build && test -f out/index.html && test -f out/manage/index.html
+        env:
+          NEXT_PUBLIC_SITE_URL: https://example.github.io/book
+          NEXT_PUBLIC_HELPER_URL: https://script.google.com/macros/s/example/exec

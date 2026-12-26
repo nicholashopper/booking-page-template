@@ -47,9 +47,10 @@ Pick a time, leave a name and email, get the invite. A private link lets them mo
 
 ## Works with
 
-- **Google Calendar** is built in. It has been tested on the pretend calendar, not yet on a live account.
+- **Google Calendar** is built in and tested on a live account: booking, moving, cancelling, and eight people wanting the same time.
 - **Outlook, iCloud and others** need a connection built. [These notes](docs/calendars.md) tell Claude how.
-- **Netlify, Vercel or your own server** can host it. See [costs and steps](docs/hosting.md).
+- **Netlify, Vercel or your own server** can host it with any calendar.
+- **Cloudflare Pages, GitHub Pages, Firebase or Surge** can too, with a Google calendar and no keys to look after. [Compare them](docs/hosting.md).
 
 Next.js, TypeScript and Tailwind. Run `npm run check` before you send a change.
 

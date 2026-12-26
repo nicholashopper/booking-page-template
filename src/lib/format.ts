@@ -19,7 +19,9 @@ export function zoneLabel(timeZone: string, at: number = Date.now()): string {
       .formatToParts(at)
       .find((p) => p.type === "timeZoneName")?.value ?? timeZone;
   const long = parts("long").replace(/ (Standard|Daylight) /, " ");
-  return `${long} (${parts("shortOffset")})`;
+  // Some browsers have no name for a zone and answer "GMT+00:00". Its city says more.
+  const name = long.startsWith("GMT") ? timeZone.split("/").pop()!.replace(/_/g, " ") : long;
+  return `${name} (${parts("shortOffset")})`;
 }
 
 export function isValidTimeZone(tz: string): boolean {
