@@ -1,0 +1,21 @@
+# Your own server. Put your settings in ../.env.local, then run from the project folder:
+#   docker compose --env-file .env.local -f deploy/compose.yml up -d --build
+# SITE_DOMAIN is the bare address, for example meet.example.com. Its DNS A record must point at this server.
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
+    env_file: ../.env.local
+    restart: unless-stopped
+  caddy: # gets and renews the https certificate by itself
+    image: caddy:2-alpine
+    command: caddy reverse-proxy --from ${SITE_DOMAIN:?set SITE_DOMAIN in .env.local} --to app:3000
+    ports: ["80:80", "443:443"]
+    volumes: ["caddy:/data"]
+    restart: unless-stopped
+volumes:
+  caddy:

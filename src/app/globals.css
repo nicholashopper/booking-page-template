@@ -1,0 +1,194 @@
+@import "tailwindcss" source(none);
+/* File patterns, not folders: Tailwind skips a whole folder if a .gitignore above this project hides it. */
+@source "../components/*.tsx";
+@source "../app/**/*.tsx";
+
+/* Colours and fonts come from the theme in booking.config.ts (src/themes/themes.ts). */
+@theme inline {
+  --color-page: var(--c-page);
+  --color-on-page: var(--c-on-page);
+  --color-card: var(--c-card);
+  --color-ink: var(--c-ink);
+  --color-soft: var(--c-soft);
+  --color-main: var(--c-main);
+  --color-on-main: var(--c-on-main);
+  --color-wash: var(--c-wash);
+  --color-accent: var(--c-accent);
+  --color-on-accent: var(--c-on-accent);
+  --color-danger: var(--c-danger);
+  --font-headline: var(--f-display), Georgia, serif;
+  --font-sans: var(--f-body), system-ui, sans-serif;
+  --radius-md: min(var(--r), 14px);
+  --radius-lg: min(var(--r), 18px);
+}
+
+@layer base {
+  :root {
+    --day-r: max(min(var(--r), 99px), calc((var(--r) - 12px) * 99));
+  }
+  body {
+    @apply min-h-dvh bg-page text-ink font-sans antialiased;
+    scrollbar-color: var(--c-soft) transparent;
+  }
+  .font-headline {
+    font-weight: var(--f-weight);
+    font-style: var(--f-style);
+    font-stretch: var(--f-stretch);
+    text-transform: var(--f-case);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--c-main);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--c-main);
+    color: var(--c-on-main);
+  }
+  input,
+  textarea {
+    caret-color: var(--c-accent);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.button {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accent px-7 font-semibold text-on-accent hover:brightness-110 disabled:opacity-60;
+}
+.button-quiet {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-ink/40 px-6 font-semibold text-ink hover:border-ink hover:bg-wash;
+}
+.field {
+  @apply min-h-12 w-full rounded-md border border-ink/45 bg-card px-3.5 text-base text-ink hover:border-ink focus:border-main aria-invalid:border-danger;
+}
+/* One cell of the theme's strip of nine icons. */
+.icon {
+  display: inline-block;
+  flex: none;
+  background: var(--icons) 0 0 / 900% 100% no-repeat;
+}
+
+/* The page. On a phone the scene is a band across the top and the card overlaps it. */
+.scene {
+  display: block;
+  width: 100%;
+  height: max(200px, 44vw);
+  object-fit: cover;
+  object-position: var(--focus);
+}
+.stage {
+  position: relative;
+  max-width: 720px;
+  margin: -40px auto 0;
+  padding: 0 14px 48px;
+}
+.card {
+  box-shadow: 0 26px 60px -26px rgb(0 0 0 / 0.6);
+}
+.card-narrow {
+  max-width: 560px;
+  margin-inline: auto;
+}
+[data-layout="photo-right"] .card {
+  box-shadow: none;
+  border: 1px solid var(--c-ink);
+}
+
+/* From here up, every layout is its own composition. */
+@media (min-width: 1024px) {
+  .stage {
+    display: grid;
+    min-height: 100dvh;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 48px 24px;
+    align-content: center;
+  }
+
+  [data-layout="fade"] .scene {
+    position: absolute;
+    inset: 0 0 auto;
+    height: min(66vh, 640px);
+    mask-image: linear-gradient(#000 60%, transparent);
+  }
+  [data-layout="fade"] .stage {
+    align-content: end;
+    padding-top: 200px;
+  }
+
+  [data-layout^="full"] .scene {
+    position: fixed;
+    inset: 0;
+    height: 100%;
+  }
+  [data-layout="full"] .stage {
+    max-width: 1068px;
+  }
+  [data-layout="full-left"] .stage,
+  [data-layout="full-right"] .stage {
+    width: 52vw;
+    max-width: 780px;
+  }
+  [data-layout="full-left"] .stage {
+    margin-left: max(24px, 6vw);
+  }
+  [data-layout="full-right"] .stage {
+    margin-right: max(24px, 5vw);
+  }
+
+  [data-layout^="photo"] .scene {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 38%;
+    height: 100%;
+  }
+  [data-layout^="photo"] .stage {
+    max-width: none;
+    margin: 0 0 0 38%;
+    padding-inline: 40px;
+  }
+  [data-layout="photo-left"] .scene {
+    width: 44%;
+    mask-image: linear-gradient(90deg, #000 62%, transparent);
+  }
+  [data-layout="photo-right"] .scene {
+    inset: 0 0 0 auto;
+    width: 34%;
+  }
+  [data-layout="photo-right"] .stage {
+    margin: 0 34% 0 0;
+  }
+
+  [data-layout="poster"] .scene {
+    position: absolute;
+    inset: 18px 24px auto;
+    width: calc(100% - 48px);
+    height: min(56vh, 540px);
+    border: 14px solid var(--c-card);
+    box-shadow: 0 14px 30px -12px rgb(40 30 80 / 0.45);
+  }
+  [data-layout="poster"] .stage {
+    align-content: end;
+    padding-top: 220px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1240px) {
+  [data-layout="full-left"] .stage,
+  [data-layout="full-right"] .stage {
+    width: 64vw;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(6px);
+  }
+}

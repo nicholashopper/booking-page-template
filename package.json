@@ -1,0 +1,49 @@
+{
+  "name": "booking-page-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A booking page you own: pick a look, and Claude sets it up on your calendar.",
+  "license": "MIT",
+  "author": "Nicholas Hopper (https://nicholashopper.com)",
+  "homepage": "https://claude.ai/artifact/DauVya4zWL7K9EFG5KCnb4",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicholashopper/booking-page-template.git"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "setup": "node scripts/setup-env.mjs",
+    "connect-google": "node --env-file=.env.local scripts/connect-google.mjs"
+  },
+  "dependencies": {
+    "@date-fns/tz": "^1.5.0",
+    "date-fns": "^4.4.0",
+    "google-auth-library": "^11.3.2",
+    "lucide-react": "^1.65.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^4.1.12"
+  }
+}
