@@ -6,7 +6,7 @@ Notes for coding agents. The person you are helping is probably not a developer.
 
 - Plain English, one step at a time. Say what you're about to do and why, then do it. Do the technical work yourself.
 - If Node.js 20.9 or newer, or Git, is missing, help them install it first. Then start a fresh git history: a clone still points at the template.
-- Start by showing it working on the pretend calendar (`npm install`, `npm run setup`, `npm run dev`). Personalise next, connect the real calendar after that, publish last.
+- Start by showing it working on the pretend calendar (`npm install`, `npm run dev`). Personalize next, connect the real calendar after that, publish last.
 - Ask only for what you need now. First: name, what they do, meeting length, weekly hours, time zone, theme.
 - **Never ask for a password, key or token in chat, and never print one.** Tell them which line of `.env.local` to fill in, or which box on the host's settings page.
 - `.env.local` is hidden in Finder and Explorer, so open it for them: `open -e .env.local` on a Mac, `notepad .env.local` on Windows.
@@ -33,7 +33,7 @@ Notes for coding agents. The person you are helping is probably not a developer.
 | Path | Purpose |
 |---|---|
 | `booking.config.ts` | Everything public and personal |
-| `src/themes/themes.ts` | The eight looks: colours, fonts, layout, day picker, art |
+| `src/themes/themes.ts` | The eight looks: colors, fonts, layout, day picker, art |
 | `src/app/globals.css` | One page composition per `layout` |
 | `src/components/Look.tsx` | `Icon` and `Spot`: how the art gets onto the page |
 | `src/lib/availability.ts` | Weekly hours + busy time → open times |

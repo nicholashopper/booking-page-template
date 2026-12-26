@@ -71,7 +71,7 @@ export function candidateSlots(host: Host, from: number, to: number): number[] {
 
 /**
  * Slot starts in [from, to) inside the horizon, split by whether they clear busy time plus buffers.
- * Blocked slots are shown greyed out, so guests see the host's day rather than gaps.
+ * Blocked slots are shown grayed out, so guests see the host's day rather than gaps.
  */
 export function slotSchedule(
   host: Host,

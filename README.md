@@ -16,7 +16,6 @@ People pick a time and it lands in your calendar. Your look, your web address, n
 git clone https://github.com/nicholashopper/booking-page-template.git
 cd booking-page-template
 npm install
-npm run setup
 npm run dev
 ```
 
@@ -53,5 +52,7 @@ Pick a time, leave a name and email, get the invite. A private link lets them mo
 - **Cloudflare Pages, GitHub Pages, Firebase or Surge** can too, with a Google calendar and no keys to look after. [Compare them](docs/hosting.md).
 
 Next.js, TypeScript and Tailwind. Run `npm run check` before you send a change.
+
+Stuck, or something broke? [Open an issue](https://github.com/nicholashopper/booking-page-template/issues/new/choose).
 
 [MIT](LICENSE), art included. Designed by [Nicholas Hopper](https://nicholashopper.com).

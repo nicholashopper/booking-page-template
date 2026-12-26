@@ -21,17 +21,17 @@ export function useLook(): Look {
 const plain: Record<IconName, LucideIcon> = { calendar: Calendar, clock: Clock, globe: Globe, video: Video, phone: Phone, pin: MapPin, envelope: Mail, brush: Paintbrush, check: Check };
 
 /** One icon from the theme's strip, or a plain line icon if the theme has none. Always beside words, so it is hidden from screen readers. */
-export function Icon({ name, size = 40 }: { name: IconName; size?: number }) {
+export function Icon({ name, size = 40, className = "" }: { name: IconName; size?: number; className?: string }) {
   const { art } = useLook();
   if (!art.icons) {
     const Plain = plain[name];
-    return <Plain size={Math.round(size * 0.55)} aria-hidden="true" className="shrink-0 text-main" />;
+    return <Plain size={Math.round(size * 0.55)} aria-hidden="true" className={`shrink-0 text-main ${className}`} />;
   }
-  return <span aria-hidden="true" className="icon" style={{ width: size, height: size, backgroundPositionX: `${iconNames.indexOf(name) * 12.5}%` }} />;
+  return <span aria-hidden="true" className={`icon ${className}`} style={{ width: size, height: size, backgroundPositionX: `${iconNames.indexOf(name) * 12.5}%` }} />;
 }
 
 export function Spot({ kind, className = "" }: { kind: "pick" | "booked"; className?: string }) {
   const src = useLook().art[kind];
-  // eslint-disable-next-line @next/next/no-img-element -- ready-sized art, nothing to optimise
+  // eslint-disable-next-line @next/next/no-img-element -- ready-sized art, nothing to optimize
   return src ? <img src={src} alt="" className={`object-contain ${className}`} /> : null;
 }

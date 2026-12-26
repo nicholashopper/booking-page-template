@@ -168,14 +168,13 @@ function OpenDays({ kind, label, openDays, selectedDay, loading, onSelect }: { k
             key={key}
             type="button"
             aria-pressed={selected}
-            aria-label={`${part(key, { weekday: "long", month: "long", day: "numeric" })}, ${times}`}
             onClick={() => onSelect(key)}
             className={`${selected ? "bg-main text-on-main" : kind === "list" ? "hover:bg-wash" : "bg-wash hover:bg-main hover:text-on-main"} transition-colors duration-150 ${kind === "list" ? "flex min-h-12 w-full items-center justify-between gap-3 border-b border-ink/15 px-3 text-left" : "rounded-md px-1 py-2 text-center text-sm leading-tight"}`}
           >
             {kind === "list" ? (
-              <><span className="font-medium">{part(key, { weekday: "long", day: "numeric" })}</span><span className={`text-sm ${selected ? "" : "text-soft"}`}>{times}</span></>
+              <><span className="font-medium">{part(key, { weekday: "long", day: "numeric" })}</span>{" "}<span className={`text-sm ${selected ? "" : "text-soft"}`}>{times}</span></>
             ) : (
-              <>{part(key, { weekday: "short" })}<span className="font-headline block text-[calc(26px*var(--f-size))]">{part(key, { day: "numeric" })}</span></>
+              <>{part(key, { weekday: "short" })}<span className="font-headline block text-[calc(26px*var(--f-size))]">{part(key, { day: "numeric" })}</span><span className="sr-only">, {times}</span></>
             )}
           </button>
         );

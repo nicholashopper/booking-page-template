@@ -5,7 +5,7 @@ import { Spot } from "./Look";
 
 interface Props {
   slots: number[];
-  /** Times inside the host's hours that are already taken. Shown greyed out, not bookable. */
+  /** Times inside the host's hours that are already taken. Shown grayed out, not bookable. */
   blocked: number[];
   timezone: string;
   hour12: boolean;
@@ -85,7 +85,6 @@ export function TimeSlots({
                         type="button"
                         aria-disabled="true"
                         title="Unavailable"
-                        aria-label={`${time}, ${isCurrent ? "your current time" : "unavailable"}`}
                         className="group flex-1 min-w-0 h-11 px-3.5 rounded-md border-[1.5px] border-ink/10 bg-ink/[0.03] text-soft/80 flex items-center gap-3 cursor-not-allowed"
                       >
                         <span className="tabular text-[15px] font-medium">
@@ -98,7 +97,8 @@ export function TimeSlots({
                         <span className="text-[13px] group-hover:hidden group-focus-visible:hidden">
                           {isCurrent ? "Now" : `${durationMinutes} min`}
                         </span>
-                        <span className="hidden items-center gap-1.5 text-[13px] text-soft group-hover:inline-flex group-focus-visible:inline-flex">
+                        <span className="sr-only">, {isCurrent ? "your current time" : "unavailable"}</span>
+                        <span aria-hidden="true" className="hidden items-center gap-1.5 text-[13px] text-soft group-hover:inline-flex group-focus-visible:inline-flex">
                           Unavailable
                         </span>
                       </button>
@@ -111,7 +111,6 @@ export function TimeSlots({
                       type="button"
                       onClick={() => onPick(s)}
                       aria-pressed={isPending}
-                      aria-label={`${time}, ${durationMinutes} minutes${isCurrent ? ", your current time" : ""}`}
                       className={[
                         "group flex-1 min-w-0 h-11 px-3.5 rounded-md border-[1.5px] flex items-center gap-3 transition-[background-color,color,border-color,flex-grow] duration-200",
                         isPending
@@ -127,8 +126,8 @@ export function TimeSlots({
                         />
                       )}
                       {!isPending && (
-                        <span className="text-[13px] opacity-70">
-                          {isCurrent ? "Now" : `${durationMinutes} min`}
+                        <span className="text-[13px] text-soft">
+                          {isCurrent ? <>Now<span className="sr-only">, your current time</span></> : `${durationMinutes} min`}
                         </span>
                       )}
                     </button>

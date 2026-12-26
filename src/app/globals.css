@@ -3,7 +3,7 @@
 @source "../components/*.tsx";
 @source "../app/**/*.tsx";
 
-/* Colours and fonts come from the theme in booking.config.ts (src/themes/themes.ts). */
+/* Colors and fonts come from the theme in booking.config.ts (src/themes/themes.ts). */
 @theme inline {
   --color-page: var(--c-page);
   --color-on-page: var(--c-on-page);

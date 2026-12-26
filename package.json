@@ -14,6 +14,7 @@
     "node": ">=20.9"
   },
   "scripts": {
+    "predev": "node scripts/setup-env.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

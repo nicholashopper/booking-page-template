@@ -1,0 +1,33 @@
+name: Something isn't working
+description: Tell us what happened, in plain words.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "This is public. Leave out keys, passwords and your guests' details."
+  - type: textarea
+    id: happened
+    attributes:
+      label: What were you doing, and what happened instead?
+      placeholder: I pressed "Book" and it said the calendar can't be reached.
+    validations:
+      required: true
+  - type: dropdown
+    id: host
+    attributes:
+      label: Where does it run?
+      options: [My computer, Netlify, Vercel, Cloudflare Pages, GitHub Pages, Firebase, Surge, My own server, Somewhere else]
+    validations:
+      required: true
+  - type: dropdown
+    id: calendar
+    attributes:
+      label: Which calendar?
+      options: [The pretend one, Google, Outlook or Microsoft 365, iCloud, Another]
+    validations:
+      required: true
+  - type: textarea
+    id: health
+    attributes:
+      label: What does your health page say?
+      description: Open your address with /api/health on the end. On a simple host, open your helper's address with ?do=health on the end.

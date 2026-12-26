@@ -23,7 +23,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="stylesheet" href={fontsUrl(theme)} />
       </head>
       <body>
-        {/* eslint-disable-next-line @next/next/no-img-element -- ready-sized art, nothing to optimise */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- ready-sized art, nothing to optimize */}
         <img src={theme.art.scene} alt="" fetchPriority="high" className="scene" />
         <main className="stage">
           <LookProvider look={{ art: theme.art, days: theme.days }}>{children}</LookProvider>

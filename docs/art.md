@@ -40,28 +40,28 @@ Decide the style first, in one phrase, and use the same words in all three. For 
 2. **The icons, all at once.** This is the trick that makes them match. `icon set of nine separate objects in a neat three by three grid, evenly spaced, nothing touching, plain flat white background: a blank calendar, a clock, a globe on a stand, a video camera, a telephone, a map pin, a sealed envelope, a paintbrush, a check mark, [your style] --ar 1:1 --no text, letters, numbers, frame, border`
 3. **The two small pictures.** `two separate pictures side by side with wide space between them, plain flat white background: on the left [one thing], on the right [another], [your style] --ar 2:1 --no text, letters, numbers, frame, border`
 
-You get four versions of each. Pick the one where all nine objects are whole and easy to recognise. If a later picture is off-style, add `--sref` and the address of one you liked.
+You get four versions of each. Pick the one where all nine objects are whole and easy to recognize. If a later picture is off-style, add `--sref` and the address of one you liked.
 
 Save them in `art-inbox` and tell Claude: "Use these for my booking page."
 
 ## ChatGPT or Gemini
 
-Same three prompts without the `--` parts. Say the shape in words ("wide", "square"). Make the scene first, then attach it to the other two and add "same style, colours and texture".
+Same three prompts without the `--` parts. Say the shape in words ("wide", "square"). Make the scene first, then attach it to the other two and add "same style, colors and texture".
 
 ## Claude, as SVG
 
-Ask for the same set: a wide scene, nine icons in one strip (`viewBox="0 0 1512 168"`), two small pictures and a browser tab icon. Four or five colours and one line thickness keep them matching.
+Ask for the same set: a wide scene, nine icons in one strip (`viewBox="0 0 1512 168"`), two small pictures and a browser tab icon. Four or five colors and one line thickness keep them matching.
 
 ## Add it to the page
 
 1. Name the five files after your look, such as `tin-scene.webp`, and put them in `public/art`. The table at the top lists them.
-2. In `src/themes/themes.ts`, copy the block of the look whose layout is closest, rename it `tin`, and change its fonts and colours. Set `art: art("tin")`, or `art("tin", "svg")` for drawings.
+2. In `src/themes/themes.ts`, copy the block of the look whose layout is closest, rename it `tin`, and change its fonts and colors. Set `art: art("tin")`, or `art("tin", "svg")` for drawings.
 3. Set `theme: "tin"` in `booking.config.ts` and run `npm run check`.
 
 ## Notes for Claude
 
-- Cut each icon out on its own. Trim it, centre it in a 168 px square, then join the nine into one strip.
-- Check every cutout enlarged on the theme's card colour. Look for halos, leftover shadow, clipped edges and holes.
-- Take the theme colours from the pictures. `npm test` fails if any text is hard to read.
+- Cut each icon out on its own. Trim it, center it in a 168 px square, then join the nine into one strip.
+- Check every cutout enlarged on the theme's card color. Look for halos, leftover shadow, clipped edges and holes.
+- Take the theme colors from the pictures. `npm test` fails if any text is hard to read.
 - No icons? Leave `icons` out of the theme and the page uses plain line icons. `pick`, `booked` and `favicon` can be left out too.
 - Keep the raw downloads out of git (`art-inbox` already is).

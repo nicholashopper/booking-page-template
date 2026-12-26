@@ -109,7 +109,7 @@ export function BookingFlow({ page, reschedule }: Props) {
   const current = reschedule && formatRange(reschedule.booking.start, reschedule.booking.end, reschedule.booking.guestTimezone);
   const when = chosen ? formatRange(chosen, chosen + page.durationMinutes * 60_000, tz) : null;
   const about = (
-    <Pane className="border-b border-ink/15 @2xl:col-span-2 @4xl:col-span-1 @4xl:border-r @4xl:border-b-0">
+    <Pane className={`border-b border-ink/15 ${chosen ? "" : "@2xl:col-span-2 @4xl:col-span-1"} @4xl:border-r @4xl:border-b-0`}>
       {(chosen || reschedule) && (
         <button type="button" onClick={() => (chosen ? setChosen(null) : reschedule?.onBack())} className="mb-5 -ml-2 inline-flex min-h-11 items-center gap-2 rounded-md px-2 font-semibold text-main hover:bg-wash">
           <ArrowLeft size={18} aria-hidden="true" /> Back

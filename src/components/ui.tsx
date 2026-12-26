@@ -33,12 +33,9 @@ export function Facts({ rows }: { rows: [IconName, string, ReactNode][] }) {
   return (
     <dl className="mt-6 divide-y divide-ink/15 border-y border-ink/15">
       {rows.map(([icon, label, value]) => (
-        <div key={label} className="grid grid-cols-[48px_1fr] items-center gap-x-4 py-3">
-          <Icon name={icon} size={48} />
-          <div className="min-w-0">
-            <dt className="text-sm text-soft">{label}</dt>
-            <dd className="break-words">{value}</dd>
-          </div>
+        <div key={label} className="relative flex min-h-18 flex-col justify-center py-3 pl-16">
+          <dt className="text-sm text-soft"><Icon name={icon} size={48} className="absolute left-0 top-1/2 -translate-y-1/2" />{label}</dt>
+          <dd className="break-words">{value}</dd>
         </div>
       ))}
     </dl>

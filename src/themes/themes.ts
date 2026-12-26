@@ -1,7 +1,7 @@
 import { BASE_PATH } from "@/lib/site";
 
 /**
- * The eight looks. Each one is colours, two fonts, a page layout, a way to pick a day, and a set of art
+ * The eight looks. Each one is colors, two fonts, a page layout, a way to pick a day, and a set of art
  * made in Midjourney: one wide scene, nine icons in a strip, and two small pictures.
  *
  * To make your own, follow "Add it to the page" in docs/art.md. `npm test` checks that the text stays
