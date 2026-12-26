@@ -26,12 +26,11 @@ It opens on a pretend calendar at [localhost:3000](http://localhost:3000), so bo
 
 Each has its own layout, lettering, day picker and Midjourney art. [Make your own](docs/art.md) with any image tool.
 
-| | |
+| ![Yellow clay shapes around a white calendar card](docs/images/clay.webp) | ![A painted mountain trail above the calendar](docs/images/ridge.webp) |
 |---|---|
-| ![Yellow clay shapes around a white calendar card](docs/images/clay.webp) `clay` | ![A painted mountain trail above the calendar](docs/images/ridge.webp) `ridge` |
-| ![Dark roses beside the calendar](docs/images/bloom.webp) `bloom` | ![Liquid chrome on lime green](docs/images/chrome.webp) `chrome` |
-| ![A concrete staircase against blue sky](docs/images/slab.webp) `slab` | ![Embroidered flowers around the calendar](docs/images/wool.webp) `wool` |
-| ![A microphone on a red stage](docs/images/neon.webp) `neon` | ![A misty lake in woodblock print](docs/images/lake.webp) `lake` |
+| ![Dark roses beside the calendar](docs/images/bloom.webp) | ![Liquid chrome on lime green](docs/images/chrome.webp) |
+| ![A concrete staircase against blue sky](docs/images/slab.webp) | ![Embroidered flowers around the calendar](docs/images/wool.webp) |
+| ![A microphone on a red stage](docs/images/neon.webp) | ![A misty lake in woodblock print](docs/images/lake.webp) |
 
 ## What guests do
 
@@ -48,11 +47,9 @@ Pick a time, leave a name and email, get the invite. A private link lets them mo
 
 ## Works with
 
-| | |
-|---|---|
-| Google Calendar | Built in. Tested on the pretend calendar, not yet on a live account |
-| Outlook, iCloud, other calendars | [Notes](docs/calendars.md) Claude can build from |
-| Netlify, Vercel, your own server | [Costs and steps](docs/hosting.md) |
+- **Google Calendar** is built in. It has been tested on the pretend calendar, not yet on a live account.
+- **Outlook, iCloud and others** need a connection built. [These notes](docs/calendars.md) tell Claude how.
+- **Netlify, Vercel or your own server** can host it. See [costs and steps](docs/hosting.md).
 
 Next.js, TypeScript and Tailwind. Run `npm run check` before you send a change.
 
